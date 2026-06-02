@@ -1,4 +1,7 @@
 .container {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
   margin: 60px auto;
   width: 368px;
   height: 329px;
@@ -52,7 +55,7 @@
   font-size: 12px;
   line-height: 150%;
   text-align: center;
-  color: #94A6BE66;
+  color: #94a6be66;
 }
 
 .input-error {
@@ -71,10 +74,9 @@
 }
 
 .link {
-  color: #94A6BE66;
+  color: #94a6be66;
 }
 
 .link:hover {
   color: #565eef;
 }
-
