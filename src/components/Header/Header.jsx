@@ -1,43 +1,47 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import PopUser from "../PopUser/PopUser";
-import "./Header.css";
-
-
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import PopUser from '../PopUser/PopUser';
+import {
+  HeaderWrapper,
+  HeaderBlock,
+  Logo,
+  Nav,
+  NewTaskButton,
+  UserName,
+} from './Header.styles';
 
 export default function Header({ onNewCard, onExit }) {
   const [userOpen, setUserOpen] = useState(false);
   const navigate = useNavigate();
 
-  // Читаем текущего пользователя из localStorage
-  const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
-  const userName = currentUser?.name || "Гость";
-  const userEmail = currentUser?.email || "";
+  const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+  const userName = currentUser?.name || 'Гость';
+  const userEmail = currentUser?.email || '';
 
   const handleExit = () => {
     setUserOpen(false);
-    localStorage.removeItem("currentUser"); // очищаем при выходе
+    localStorage.removeItem('currentUser');
     onExit?.();
-    navigate("/login");
+    navigate('/login');
   };
 
   return (
-    <header className="header">
+    <HeaderWrapper>
       <div className="container">
-        <div className="header__block">
-          <div className="header__logo">
+        <HeaderBlock>
+          <Logo>
             <img src="../../../public/assets/logo.png" alt="logo" />
-          </div>
-          <nav className="header__nav">
-            <button className="header__btn-main-new" onClick={onNewCard}>
+          </Logo>
+
+          <Nav>
+            <NewTaskButton onClick={onNewCard}>
               Создать новую задачу
-            </button>
-            <span
-              className="header__user"
-              onClick={() => setUserOpen((o) => !o)}
-            >
+            </NewTaskButton>
+
+            <UserName onClick={() => setUserOpen((o) => !o)}>
               {userName}
-            </span>
+            </UserName>
+
             <PopUser
               open={userOpen}
               name={userName}
@@ -45,9 +49,9 @@ export default function Header({ onNewCard, onExit }) {
               onClose={() => setUserOpen(false)}
               onExit={handleExit}
             />
-          </nav>
-        </div>
+          </Nav>
+        </HeaderBlock>
       </div>
-    </header>
+    </HeaderWrapper>
   );
 }

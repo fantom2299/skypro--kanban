@@ -1,15 +1,23 @@
-import "./PopExit.css";
+import {
+  Overlay,
+  PopExitBox,
+  Title,
+  Actions,
+  ConfirmButton,
+  CancelButton,
+} from './PopExit.styles';
 
 export default function PopExit({ onConfirm, onCancel }) {
   return (
-    <div className="overlay" onClick={onCancel}>
-      <div className="pop pop-exit" onClick={e => e.stopPropagation()}>
-        <h2>Выйти из аккаунта?</h2>
-        <div className="pop-exit__form-group">
-          <button className="btn-yes" onClick={onConfirm}>Да, выйти</button>
-          <button className="btn-no"  onClick={onCancel}>Нет, остаться</button>
-        </div>
-      </div>
-    </div>
+    <Overlay onClick={onCancel}>
+      <PopExitBox onClick={(e) => e.stopPropagation()}>
+        <Title>Выйти из аккаунта?</Title>
+
+        <Actions>
+          <ConfirmButton onClick={onConfirm}>Да, выйти</ConfirmButton>
+          <CancelButton onClick={onCancel}>Нет, остаться</CancelButton>
+        </Actions>
+      </PopExitBox>
+    </Overlay>
   );
 }

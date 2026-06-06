@@ -1,24 +1,24 @@
-import { STATUSES } from "../../data/constants";
-import Column from "../Column/Column";
-import "./Main.css";
+import { STATUSES } from '../../data/constants';
+import Column from '../Column/Column';
+import { MainWrapper, Content } from './Main.styles';
 
 export default function Main({ tasks, onOpen }) {
   return (
-    <main className="main">
+    <MainWrapper>
       <div className="container">
         <div className="main__block">
-          <div className="main__content">
-            {STATUSES.map(status => (
+          <Content>
+            {STATUSES.map((status) => (
               <Column
                 key={status}
                 title={status}
-                tasks={tasks.filter(t => t.status === status)}
+                tasks={tasks.filter((t) => t.status === status)}
                 onOpen={onOpen}
               />
             ))}
-          </div>
+          </Content>
         </div>
       </div>
-    </main>
+    </MainWrapper>
   );
 }
