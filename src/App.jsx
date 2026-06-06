@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import Signup from "./components/auth/Sign-up/Signup";
 import Signin from "./components/auth/Sign-in/Signin";
 import Dashboard from "./components/Dashboard/Dashboard";
+import NotFound from "./components/NotFound/NotFound";
 import "./App.css";
 
 const PrivateRoute = ({ children, isReady, user }) => {
@@ -43,6 +44,7 @@ function App() {
               </PrivateRoute>
             }
           />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
     </BrowserRouter>

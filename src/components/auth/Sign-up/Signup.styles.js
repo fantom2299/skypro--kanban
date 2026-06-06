@@ -29,10 +29,17 @@ export const Input = styled.input`
   border-radius: 8px;
   border: ${(props) =>
     props.$error ? "1px solid red" : "0.7px solid rgba(148,166,190,.4)"};
+  
+    
+  &::placeholder {
+  color: #94a6be;
+  font-size: 14px;
+  font-weight: 400;
+  opacity: 0.7;ёё  
 `;
 
 export const SubmitButton = styled.button`
-  // margin: 20px 0 0 53px;
+  margin: 20px 0 0 0;
   width: 262px;
   height: 34px;
   background: ${({ theme }) => theme.colors.primary};
